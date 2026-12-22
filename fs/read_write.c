@@ -589,19 +589,16 @@ static inline void file_pos_write(struct file *file, loff_t pos)
 		file->f_pos = pos;
 }
 
-#ifdef CONFIG_KSU_SUSFS
+
 #include <linux/susfs_ksu.h>
-extern struct static_key_true ksu_is_init_rc_hook_enabled;
-#endif
 
 SYSCALL_DEFINE3(read, unsigned int, fd, char __user *, buf, size_t, count)
 {
 	struct fd f = fdget_pos(fd);
 	ssize_t ret = -EBADF;
 	
-	#ifdef CONFIG_KSU_SUSFS
-	if (static_branch_unlikely(&ksu_is_init_rc_hook_enabled))
-		ksu_handle_sys_read(fd, &buf, &count);
+	#ifdef CONFIG_KSU
+	ksu_handle_sys_read(fd);
         #endif
 
 	if (f.file) {

@@ -611,8 +611,10 @@ error:
  * and suid.  This allows you to implement the 4.4 compatible seteuid().
  */
  
-#ifdef CONFIG_KSU_SUSFS
+#if defined(CONFIG_KSU_HOOK_SUSFS_INLINE)
 extern int ksu_handle_setresuid(uid_t ruid, uid_t euid, uid_t suid);
+#elif defined(CONFIG_KSU_MANUAL_HOOK)
+extern int ksu_handle_setresuid(uid_t old_uid, uid_t new_uid);
 #endif
  
 SYSCALL_DEFINE3(setresuid, uid_t, ruid, uid_t, euid, uid_t, suid)
@@ -673,8 +675,12 @@ SYSCALL_DEFINE3(setresuid, uid_t, ruid, uid_t, euid, uid_t, suid)
 	if (retval < 0)
 		goto error;
 		
-		#ifdef CONFIG_KSU_SUSFS
+		#if defined(CONFIG_KSU_HOOK_SUSFS_INLINE)
 	        retval = ksu_handle_setresuid(ruid, euid, suid);
+	        if (retval)
+		goto error;
+		#elif defined(CONFIG_KSU_MANUAL_HOOK)
+	        retval = ksu_handle_setresuid(__kuid_val(old->uid), __kuid_val(new->uid));
 	        if (retval)
 		goto error;
                 #endif
