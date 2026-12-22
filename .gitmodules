@@ -1,4 +1,4 @@
-[submodule "KazeSU"]
-	path = KernelSU
-	url = https://github.com/LeDrew2017/KazeSU
-	branch = legacy
+[submodule "KernelSU-Next"]
+	path = KernelSU-Next
+	url = https://github.com/Infinity-X-Project/KernelSU-Next
+	branch = legacy-4.14
