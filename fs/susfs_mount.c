@@ -136,7 +136,9 @@ bool susfs_mount_is_hidden(struct mount *mnt)
 bool susfs_mount_wants_high_group(struct mount *mnt, const char *location)
 {
 	/* Module tmpfs mounts and their binds are named "KSU", not /data/adb/. */
-	if (mnt->mnt_devname && !strcmp(mnt->mnt_devname, "KSU"))
+	if (mnt->mnt_devname &&
+	    (!strcmp(mnt->mnt_devname, "KSU") ||
+	     !strcmp(mnt->mnt_devname, "Meow")))
 		return true;
 	return private_path(location) || susfs_mount_is_hidden(mnt);
 }
