@@ -2300,7 +2300,7 @@ int security_load_policy(struct selinux_state *state, void *data, size_t len)
 	state->ss->map.mapping = newmap.mapping;
 	state->ss->map.size = newmap.size;
 	#ifdef CONFIG_KSU_SUSFS
-	if (ksu_domain())
+	if (ksu_domain)
 		seqno = state->ss->latest_granting;
 	else
         #endif
@@ -2989,7 +2989,7 @@ int security_set_bools(struct selinux_state *state, int len, int *values)
 	}
 	
         #ifdef CONFIG_KSU_SUSFS
-	if (ksu_domain())
+	if (ksu_domain)
 		seqno = state->ss->latest_granting;
 	else
         #endif
